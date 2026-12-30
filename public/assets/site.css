@@ -92,6 +92,8 @@ input,select,textarea{width:100%;font:inherit;color:var(--text);background:var(-
 textarea{min-height:9rem;resize:vertical}
 .note{color:var(--muted);font-size:.97rem}
 .status{min-height:1.6em;margin:0;color:var(--accent-strong)}
+.trap{position:absolute;left:-9999px}
+.btn:disabled{opacity:.6;cursor:default}
 .address{font-family:var(--mono);font-size:clamp(1.05rem,3.6vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
 .foot{border-top:1px solid var(--line);padding-block:2rem;color:var(--muted);font-size:.95rem}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}

@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Contact SysReaper Labs</title>
@@ -46,10 +45,10 @@
 <div class="out split start">
 <div>
 <h2>Write your message</h2>
-<p class="note">This opens a ready-to-send email in your own email app. Nothing you type is stored on this website.</p>
-<noscript><p>The message builder needs JavaScript. Please email us at the address above.</p></noscript>
-<form id="contact-form" hidden>
+<p class="note">This goes straight to our inbox. The website doesn’t keep a copy.</p>
+<form id="contact-form" action="/api/contact" method="post">
 <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="100" required></div>
+<div><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
 <div><label for="company">Company <span>(optional)</span></label><input id="company" name="company" autocomplete="organization" maxlength="100"></div>
 <div><label for="topic">What’s it about?</label><select id="topic" name="topic">
 <option>General question</option>
@@ -63,8 +62,9 @@
 <option>Website and email checkup</option>
 <option>Policies and incident plans</option>
 </select></div>
-<div><label for="message">What’s going on?</label><textarea id="message" name="message" maxlength="1500" required></textarea></div>
-<div class="actions"><button class="btn" type="submit">Open in my email app</button><button class="btn quiet" type="button" id="copy-message">Copy message</button></div>
+<div><label for="message">What’s going on?</label><textarea id="message" name="message" maxlength="4000" required></textarea></div>
+<div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<div class="actions"><button class="btn" type="submit">Send message</button></div>
 <p class="status" id="form-status" role="status"></p>
 </form>
 </div>
