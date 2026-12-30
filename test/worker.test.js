@@ -82,3 +82,11 @@ test('homepage and topic list match the pages', async () => {
   const html = readFileSync(new URL('../public/contact.html', import.meta.url), 'utf8');
   assert.deepEqual([...html.matchAll(/<option>(.*?)<\/option>/g)].map((m) => m[1]), TOPICS);
 });
+test('security policy allows only our scripts and the Cloudflare analytics beacon', () => {
+  const headers = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
+  const policy = headers.match(/Content-Security-Policy: (.*)/)[1];
+  const beacon = 'https://static.cloudflareinsights.com/beacon.min.js';
+  assert.equal(policy.match(/script-src ([^;]*)/)[1], `'self' ${beacon} ${beacon}/`);
+  assert.match(policy, /connect-src 'self';/);
+  assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval|\*/);
+});
