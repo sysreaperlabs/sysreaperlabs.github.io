@@ -1,220 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Leadership Intel | SysReaper Labs</title>
-    <style>
-        :root {
-            --terminal-green: #09ff00;
-            --dark-bg: #080808;
-            --sys-purple: #a18aec;
-            --text-white: #e0e0e0;
-            --sys-red: #e9291f;
-        }
-
-        body, html {
-            margin: 0; padding: 0; width: 100%; height: 100%;
-            background-color: var(--dark-bg);
-            font-family: 'Courier New', Courier, monospace;
-            color: var(--terminal-green);
-        }
-
-        .container {
-            display: flex; flex-direction: column;
-            justify-content: flex-start; align-items: center;
-            min-height: 100vh; padding: 40px 20px;
-            box-sizing: border-box;
-        }
-
-        .nav-bar {
-            width: 100%; max-width: 900px;
-            display: flex; justify-content: center;
-            gap: 25px; margin-bottom: 30px;
-            padding: 10px 0; border-bottom: 1px solid #222;
-        }
-
-        .nav-link {
-            color: var(--terminal-green); text-decoration: none;
-            font-size: 13px; letter-spacing: 2px; transition: 0.3s;
-        }
-
-        .nav-link:hover, .nav-link.active {
-            color: var(--sys-purple); text-shadow: 0 0 8px var(--sys-purple);
-        }
-
-        .terminal-window {
-            background: rgba(0, 0, 0, 0.95);
-            border: 1px solid #333; border-radius: 8px;
-            width: 100%; max-width: 1000px; padding: 30px;
-            box-shadow: 0 0 20px rgba(161, 138, 236, 0.1);
-            position: relative; margin-bottom: 30px;
-        }
-
-        .terminal-header {
-            position: absolute; top: 0; left: 0; right: 0;
-            height: 30px; background: #1a1a1a;
-            border-bottom: 1px solid #333; display: flex;
-            align-items: center; padding-left: 15px;
-            border-radius: 8px 8px 0 0;
-        }
-
-        .dot { height: 10px; width: 10px; border-radius: 50%; display: inline-block; margin-right: 8px; }
-        .red-dot { background: #ff5f56; } .yellow-dot { background: #ffbd2e; } .green-dot { background: #27c93f; }
-
-        .profile-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            margin-top: 20px;
-        }
-
-        @media (max-width: 850px) {
-            .profile-grid { grid-template-columns: 1fr; }
-        }
-
-        .profile-card {
-            border: 1px solid #222;
-            padding: 25px;
-            background: rgba(10, 10, 10, 0.5);
-            position: relative;
-        }
-
-        /* Glowing Animation for CEO/COO Photos */
-        .img-container {
-            width: 100%;
-            margin-bottom: 20px;
-            text-align: center;
-            animation: pulse-glow 4s infinite ease-in-out;
-        }
-
-        @keyframes pulse-glow {
-            0% { filter: drop-shadow(0 0 5px var(--sys-purple)); }
-            50% { filter: drop-shadow(0 0 25px var(--sys-purple)); }
-            100% { filter: drop-shadow(0 0 5px var(--sys-purple)); }
-        }
-
-        .profile-img {
-            width: 100%;
-            max-width: 320px;
-            height: auto;
-            border: 1px solid #333;
-            /* grayscale removed to show original photo colors */
-            filter: contrast(1.1);
-            transition: 0.5s;
-        }
-
-        .profile-card:hover .profile-img {
-            filter: contrast(1.2) brightness(1.1);
-        }
-
-        .label { color: var(--sys-red); font-weight: bold; text-transform: uppercase; font-size: 11px; margin-right: 5px; }
-        .highlight { color: var(--sys-purple); font-weight: bold; }
-        .output { color: var(--text-white); font-size: 14px; line-height: 1.6; margin-top: 15px; }
-        
-        .section-break {
-            border-top: 1px solid #333;
-            margin: 25px 0;
-            padding-top: 20px;
-        }
-
-        .cursor {
-            display: inline-block; width: 10px; height: 18px;
-            background: var(--terminal-green); animation: blink 1s infinite;
-            vertical-align: middle;
-        }
-        @keyframes blink { 50% { opacity: 0; } }
-
-    </style>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>About the Team | SysReaper Labs</title>
+<meta name="description" content="Meet the veteran-owned team behind SysReaper Labs, with experience in Army Aviation, aerospace, finance and organizational leadership.">
+<link rel="canonical" href="https://sysreaperlabs.com/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SysReaper Labs">
+<meta property="og:title" content="About the Team | SysReaper Labs">
+<meta property="og:description" content="Meet the veteran-owned team behind SysReaper Labs, with experience in Army Aviation, aerospace, finance and organizational leadership.">
+<meta property="og:url" content="https://sysreaperlabs.com/about.html">
+<meta property="og:image" content="https://sysreaperlabs.com/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15101d">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-
-    <div class="container">
-        <nav class="nav-bar">
-            <a href="index.html" class="nav-link">[ 01 : HOME ]</a>
-            <a href="services.html" class="nav-link">[ 02 : SERVICES ]</a>
-            <a href="about.html" class="nav-link active">[ 03 : INTEL ]</a>
-            <a href="contact.html" class="nav-link">[ 04 : CONNECT ]</a>
-        </nav>
-
-        <div class="terminal-window">
-            <div class="terminal-header">
-                <span class="dot red-dot"></span><span class="dot yellow-dot"></span><span class="dot green-dot"></span>
-                <span style="margin-left: 12px; font-size: 12px; color: #888;">sysreaperlabs@parrot: ~/leadership_dossier</span>
-            </div>
-            <br>
-            <p class="highlight"># ACCESSING_RESTRICTED_PERSONNEL_LOGS... [SUCCESS]</p>
-            
-            <div class="profile-grid">
-                
-                <div class="profile-card">
-                    <div class="img-container">
-                        <img src="ceo.png" alt="Wesley Hardy" class="profile-img">
-                    </div>
-                    <span class="label">ID:</span> Wesley Hardy<br>
-                    <span class="label">DESIGNATION:</span> CEO / Security Architect
-                    <div class="output">
-                        <span class="highlight">[+] OPERATIONAL HISTORY:</span> <br>
-                        Veteran Signal Corps professional with a dual-domain background in tactical hardware and enterprise security architecture. <br><br>
-                        Wesley transitioned from 8 years of Army Aviation signal maintenance into Aerospace Flight Operations, where he mastered the complexities of ITAR-controlled environments and FAA-mandated compliance. <br><br>
-                        As a Silo Killer, he has a proven record of gutting fragmented legacy systems to build foundations compliant with DFARS 252.204-7012, NIST SP 800-171/53, and CMMC 2.0. His expertise extends to securing financial data under PCI-DSS standards for global reconnaissance operations.
-                    </div>
-                </div>
-
-                <div class="profile-card">
-                    <div class="img-container">
-                        <img src="coo.png" alt="Daniel Schaffer" class="profile-img">
-                    </div>
-                    <span class="label">ID:</span> Daniel Schaffer<br>
-                    <span class="label">DESIGNATION:</span> COO / Operations Director
-                    <div class="output">
-                        <span class="highlight">[+] OPERATIONAL HISTORY:</span> <br>
-                        A high-intelligence strategist who blends elite aerospace experience with deep technical operational mastery. Daniel has commanded flight decks for both sensitive government contracts and professional commercial companies. <br><br>
-                        He brings a meticulous pilot’s perspective to mission-critical operations, specializing in the uniformity of documentation and precision of workflow. <br><br>
-                        At SysReaper, he ensures that the highly regulated requirements of the defense industrial base are translated into sustainable, scalable technical operations that withstand the most rigorous audits.
-                    </div>
-                </div>
-            
-                <div class="profile-card">
-                    <div class="img-container">
-                        <img src="cfo.png" alt="Jake Schaffer" class="profile-img">
-                    </div>
-                    <span class="label">ID:</span> Jake Schaffer<br>
-                    <span class="label">DESIGNATION:</span> CFO / Financial Systems Architect
-                    <div class="output">
-                        <span class="highlight">[+] OPERATIONAL HISTORY:</span> <br>
-                        A high-tier financial strategist with extensive experience managing high-level client portfolios within the New York financial sector. Based out of the Pittsburgh branch, Jake oversees the management of billion-dollar asset structures. <br><br>
-                        Jake distinguishes himself through a deep mastery of IT systems integration. He engineered and deployed proprietary workflows that revolutionized operational efficiency within the enterprise, a success that led to global deployment for mission-critical strategic meetings. <br><br>
-                        At SysReaper, he bridges the gap between complex fiscal risk management and technical reality, ensuring that financial infrastructures are as streamlined and secure as the tactical systems they support.
-                    </div>
-                </div>
-
-                <div class="profile-card">
-                        <div class="img-container">
-                            <img src="cbo.png" alt="Chris Eby" class="profile-img">
-                        </div>
-                        <span class="label">ID:</span> Chris Eby<br>
-                        <span class="label">DESIGNATION:</span> CBO / Strategic Relations Director
-                        <div class="output">
-                            <span class="highlight">[+] OPERATIONAL HISTORY:</span> <br>
-                            A specialist in organizational leadership and human capital management. Chris brings a sophisticated background in academic administration and large-scale resource operations to the frontline of SysReaper Labs. <br><br>
-                            With advanced credentials in organizational development and a proven record of managing diverse high-output teams, Chris serves as the primary liaison between technical engineering and executive stakeholders. He excels at mapping complex client requirements to the Lab's specialized cybersecurity and compliance capabilities. <br><br>
-                            At SysReaper, he commands the strategic engagement cycle. By pairing his elite relationship-building skills with our subject-matter experts, Chris ensures that mission objectives are met with total transparency, humility, and a relentless focus on client success.
-                        </div>
-                    </div>
-                </div>
-            <div class="section-break">
-                <span class="highlight">[ MISSION PHILOSOPHY ]</span>
-                <p class="output">
-                    SysReaper Labs provides Audit-Ready security architecture. By aligning mission-critical military experience with enterprise-grade data management, we build frameworks that protect both the information and the operation.
-                </p>
-            </div>
-
-            <div class="line">
-                <span style="color:white; font-weight:bold;">sysreaperlabs@parrot:~$</span> <span class="cursor"></span>
-            </div>
-        </div>
-    </div>
-
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><img src="/assets/mark.png" alt="" width="44" height="44"><span>Sys<b>Reaper</b> Labs</span></a>
+<nav aria-label="Main"><ul><li><a href="/services.html">Services</a></li><li><a href="/about.html" aria-current="page">About</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/contact.html">Contact</a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap"><div class="term">
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>sysreaperlabs@parrot: ~/team</span></div>
+<div class="screen">
+<p class="prompt" aria-hidden="true"><span class="u">sysreaperlabs@parrot</span>:<span class="d">~/team</span>$ <b>ls</b></p>
+<div class="out"><div>
+<h1>The people you’ll be working with</h1>
+<p class="lede">SysReaper Labs is veteran owned and operated. We combine military discipline with experience in aerospace, compliance, finance and leadership.</p>
+</div></div>
+</div>
+</div></div></section>
+<section><div class="wrap"><div class="term">
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>sysreaperlabs@parrot: ~/team</span></div>
+<div class="screen">
+<p class="prompt" aria-hidden="true"><span class="u">sysreaperlabs@parrot</span>:<span class="d">~/team</span>$ <b>cat *.txt</b></p>
+<div class="out people">
+<article class="person"><img src="/assets/ceo.webp" alt="Wesley Hardy" width="640" height="800" loading="lazy"><div><h2>Wesley Hardy</h2><p class="role">CEO and Security Architect</p><p>Wesley is a Signal Corps veteran who spent eight years in Army Aviation signal maintenance before moving into aerospace flight operations, working with ITAR-controlled environments and FAA compliance.</p><p>He has replaced fragmented legacy systems with architectures built around DFARS 252.204-7012, NIST SP 800-171 and 800-53, and CMMC 2.0, and has secured financial data under PCI DSS.</p></div></article>
+<article class="person"><img src="/assets/coo.webp" alt="Daniel Schaffer" width="640" height="800" loading="lazy"><div><h2>Daniel Schaffer</h2><p class="role">COO and Operations Director</p><p>Daniel is a pilot who has flown for both government contracts and commercial companies. He brings a flight deck’s attention to checklists, documentation and consistent procedure.</p><p>At SysReaper Labs he turns demanding defense-industry requirements into day-to-day operations that hold up in an audit.</p></div></article>
+<article class="person"><img src="/assets/cfo.webp" alt="Jake Schaffer" width="640" height="800" loading="lazy"><div><h2>Jake Schaffer</h2><p class="role">CFO and Financial Systems Architect</p><p>Jake is based in New York, where he built his career in the financial sector managing portfolios for major clients.</p><p>He also designed and deployed internal workflows that were adopted globally by his firm. At SysReaper Labs he connects security risk to its financial consequences.</p></div></article>
+<article class="person"><img src="/assets/cbo.webp" alt="Chris Eby" width="640" height="800" loading="lazy"><div><h2>Chris Eby</h2><p class="role">CBO and Strategic Relations Director</p><p>Chris comes from academic administration and organizational leadership, with advanced credentials in organizational development.</p><p>He makes sure we understand what a client needs, matches it to the right expertise and keeps communication open throughout the work.</p></div></article>
+</div>
+</div>
+</div></div></section>
+<section class="close"><div class="wrap"><div class="term">
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>sysreaperlabs@parrot: ~/contact</span></div>
+<div class="screen">
+<p class="prompt" aria-hidden="true"><span class="u">sysreaperlabs@parrot</span>:<span class="d">~/contact</span>$ <b>./get_in_touch.sh</b></p>
+<div class="out">
+<h2>Talk to us directly</h2>
+<p>Tell us what’s going on and what you’d like to have solved.</p>
+<div class="actions"><a class="btn" href="/contact.html">Tell us what you need</a></div>
+</div>
+<p class="prompt end" aria-hidden="true"><span class="u">sysreaperlabs@parrot</span>:<span class="d">~/contact</span>$ <span class="cursor"></span></p>
+</div>
+</div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<p>SysReaper Labs. Veteran owned and operated.</p>
+<p><a href="mailto:info@sysreaperlabs.com">info@sysreaperlabs.com</a></p>
+</div></footer>
 </body>
 </html>

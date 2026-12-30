@@ -1,187 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Initialize Connection | SysReaper Labs</title>
-    <style>
-        :root {
-            --terminal-green: #09ff00;
-            --dark-bg: #080808;
-            --sys-purple: #a18aec;
-            --text-white: #e0e0e0;
-            --sys-red: #e9291f;
-        }
-
-        body, html {
-            margin: 0; padding: 0; width: 100%; height: 100%;
-            background-color: var(--dark-bg);
-            font-family: 'Courier New', Courier, monospace;
-            color: var(--terminal-green);
-        }
-
-        .container {
-            display: flex; flex-direction: column;
-            justify-content: flex-start; align-items: center;
-            min-height: 100vh; padding: 40px 20px;
-            box-sizing: border-box;
-        }
-
-        .nav-bar {
-            width: 100%; max-width: 900px;
-            display: flex; justify-content: center;
-            gap: 25px; margin-bottom: 30px;
-            padding: 10px 0; border-bottom: 1px solid #222;
-        }
-
-        .nav-link {
-            color: var(--terminal-green); text-decoration: none;
-            font-size: 13px; letter-spacing: 2px; transition: 0.3s;
-        }
-
-        .nav-link:hover, .nav-link.active {
-            color: var(--sys-purple); text-shadow: 0 0 8px var(--sys-purple);
-        }
-
-        .logo-container {
-            margin-bottom: 40px;
-            text-align: center;
-            animation: pulse-glow 4s infinite ease-in-out;
-        }
-
-        @keyframes pulse-glow {
-            0% { filter: drop-shadow(0 0 5px var(--sys-purple)); }
-            50% { filter: drop-shadow(0 0 20px var(--sys-purple)); }
-            100% { filter: drop-shadow(0 0 5px var(--sys-purple)); }
-        }
-
-        .logo { width: 320px; max-width: 85%; height: auto; }
-
-        .terminal-window {
-            background: rgba(0, 0, 0, 0.95);
-            border: 1px solid #333; border-radius: 8px;
-            width: 100%; max-width: 800px; padding: 30px;
-            box-shadow: 0 0 20px rgba(0, 255, 65, 0.1);
-            position: relative; margin-bottom: 30px;
-        }
-
-        .terminal-header {
-            position: absolute; top: 0; left: 0; right: 0;
-            height: 30px; background: #1a1a1a;
-            border-bottom: 1px solid #333; display: flex;
-            align-items: center; padding-left: 15px;
-            border-radius: 8px 8px 0 0;
-        }
-
-        .dot { height: 10px; width: 10px; border-radius: 50%; display: inline-block; margin-right: 8px; }
-        .red-dot { background: #ff5f56; } .yellow-dot { background: #ffbd2e; } .green-dot { background: #27c93f; }
-
-        .highlight { color: var(--sys-purple); font-weight: bold; }
-        
-        /* Form Styling */
-        form { margin-top: 20px; }
-        .form-group { margin-bottom: 20px; }
-        
-        label { 
-            display: block; 
-            color: var(--sys-purple); 
-            font-size: 14px; 
-            margin-bottom: 5px;
-            text-transform: uppercase;
-        }
-
-        input, textarea {
-            width: 100%;
-            background: transparent;
-            border: none;
-            border-bottom: 1px solid #333;
-            color: var(--text-white);
-            font-family: 'Courier New', monospace;
-            padding: 10px 0;
-            outline: none;
-            transition: 0.3s;
-        }
-
-        input:focus, textarea:focus {
-            border-bottom: 1px solid var(--terminal-green);
-        }
-
-        .send-btn {
-            background: transparent;
-            border: 1px solid var(--terminal-green);
-            color: var(--terminal-green);
-            padding: 15px 30px;
-            cursor: pointer;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-weight: bold;
-            margin-top: 20px;
-            transition: 0.3s;
-        }
-
-        .send-btn:hover {
-            background: var(--terminal-green);
-            color: #000;
-            box-shadow: 0 0 20px var(--terminal-green);
-        }
-
-        .contact-info {
-            margin-top: 30px;
-            font-size: 14px;
-            border-top: 1px solid #222;
-            padding-top: 20px;
-        }
-    </style>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Contact SysReaper Labs</title>
+<meta name="description" content="Contact SysReaper Labs about cybersecurity advice, compliance deadlines, cyber insurance or a new small business website.">
+<link rel="canonical" href="https://sysreaperlabs.com/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SysReaper Labs">
+<meta property="og:title" content="Contact SysReaper Labs">
+<meta property="og:description" content="Contact SysReaper Labs about cybersecurity advice, compliance deadlines, cyber insurance or a new small business website.">
+<meta property="og:url" content="https://sysreaperlabs.com/contact.html">
+<meta property="og:image" content="https://sysreaperlabs.com/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15101d">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/contact.js" defer></script>
 </head>
 <body>
-
-    <div class="container">
-        <nav class="nav-bar">
-            <a href="index.html" class="nav-link">[ 01 : HOME ]</a>
-            <a href="services.html" class="nav-link">[ 02 : SERVICES ]</a>
-            <a href="about.html" class="nav-link">[ 03 : INTEL ]</a>
-            <a href="contact.html" class="nav-link active">[ 04 : CONNECT ]</a>
-        </nav>
-
-        <div class="logo-container">
-            <img src="team.png" alt="SysReaper Labs" class="logo">
-        </div>
-
-        <div class="terminal-window">
-            <div class="terminal-header">
-                <span class="dot red-dot"></span><span class="dot yellow-dot"></span><span class="dot green-dot"></span>
-                <span style="margin-left: 12px; font-size: 12px; color: #888;">sysreaperlabs@parrot: ~/secure_uplink</span>
-            </div>
-            <br>
-            <p class="highlight"># ESTABLISHING SECURE HANDSHAKE...</p>
-            <p style="color: var(--text-white); font-size: 14px;">Enter mission parameters below to initialize a connection with SysReaper Command.</p>
-
-            <form action="https://formspree.io/f/your_form_id_here" method="POST">
-                <div class="form-group">
-                    <label>// NAME_OR_ENTITY</label>
-                    <input type="text" name="name" required placeholder="Enter Identity or Organization...">
-                </div>
-                <div class="form-group">
-                    <label>// RETURN_UPLINK_EMAIL</label>
-                    <input type="email" name="email" required placeholder="name@domain.com">
-                </div>
-                <div class="form-group">
-                    <label>// PRIMARY_ENGAGEMENT_FOCUS</label>
-                    <input type="text" name="focus" placeholder="vCISO Strategy, Insurance Validation, Attack Surface Mapping, Vendor Vetting...">
-                </div>
-                <div class="form-group">
-                    <label>// MISSION_OBJECTIVES</label>
-                    <textarea name="message" rows="4" placeholder="Briefly detail your operational risks, upcoming security initiatives, or steering requirements..."></textarea>
-                </div>
-                <button type="submit" class="send-btn">TRANSMIT DATA</button>
-            </form>
-            
-            <div class="contact-info">
-                <p><span class="highlight">DIRECT_COMMS:</span> info@sysreaperlabs.com</p>
-                <p><span class="highlight">POSTURE:</span> Operational & Ready for Engagement</p>
-            </div>
-        </div>
-    </div>
-
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><img src="/assets/mark.png" alt="" width="44" height="44"><span>Sys<b>Reaper</b> Labs</span></a>
+<nav aria-label="Main"><ul><li><a href="/services.html">Services</a></li><li><a href="/about.html">About</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/contact.html" aria-current="page">Contact</a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap"><div class="term">
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>sysreaperlabs@parrot: ~/contact</span></div>
+<div class="screen">
+<p class="prompt" aria-hidden="true"><span class="u">sysreaperlabs@parrot</span>:<span class="d">~/contact</span>$ <b>cat contact.txt</b></p>
+<div class="out"><div>
+<h1>Tell us what’s going on</h1>
+<p class="lede">A few sentences is enough. What prompted this, and is there a deadline?</p>
+<p class="address"><a href="mailto:info@sysreaperlabs.com">info@sysreaperlabs.com</a></p>
+</div></div>
+</div>
+</div></div></section>
+<section><div class="wrap"><div class="term">
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>sysreaperlabs@parrot: ~/secure_uplink</span></div>
+<div class="screen">
+<p class="prompt" aria-hidden="true"><span class="u">sysreaperlabs@parrot</span>:<span class="d">~/secure_uplink</span>$ <b>./new_message.sh</b></p>
+<div class="out split start">
+<div>
+<h2>Write your message</h2>
+<p class="note">This opens a ready-to-send email in your own email app. Nothing you type is stored on this website.</p>
+<noscript><p>The message builder needs JavaScript. Please email us at the address above.</p></noscript>
+<form id="contact-form" hidden>
+<div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="100" required></div>
+<div><label for="company">Company <span>(optional)</span></label><input id="company" name="company" autocomplete="organization" maxlength="100"></div>
+<div><label for="topic">What’s it about?</label><select id="topic" name="topic">
+<option>General question</option>
+<option>Cyber insurance</option>
+<option>Client security questionnaire</option>
+<option>Fractional vCISO</option>
+<option>Attack surface review</option>
+<option>CMMC, NIST or CIS</option>
+<option>Vendor risk</option>
+<option>New or updated website</option>
+<option>Website and email checkup</option>
+<option>Policies and incident plans</option>
+</select></div>
+<div><label for="message">What’s going on?</label><textarea id="message" name="message" maxlength="1500" required></textarea></div>
+<div class="actions"><button class="btn" type="submit">Open in my email app</button><button class="btn quiet" type="button" id="copy-message">Copy message</button></div>
+<p class="status" id="form-status" role="status"></p>
+</form>
+</div>
+<div>
+<h2>Before you hit send</h2>
+<p>Please leave out passwords, network details and completed security documents. We’ll agree on a safe way to share those.</p>
+<p>If you’re dealing with an attack right now, call your cyber insurer’s incident hotline first.</p>
+<p><a href="/faq.html">Read common questions</a></p>
+</div>
+</div>
+</div>
+</div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<p>SysReaper Labs. Veteran owned and operated.</p>
+<p><a href="mailto:info@sysreaperlabs.com">info@sysreaperlabs.com</a></p>
+</div></footer>
 </body>
 </html>

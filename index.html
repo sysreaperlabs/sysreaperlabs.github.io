@@ -1,279 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>SysReaper Labs | Cybersecurity Advisory & vCISO Solutions</title>
-    <meta name="description" content="Official site for SysReaper Labs. Elite Fractional vCISO, cyber insurance readiness, and strategic security assessments for growing enterprises.">
-    <meta name="keywords" content="SysReaper, SysReaper Labs, vCISO, Cyber Advisory, Cyber Insurance Compliance, Risk Assessment">
-    <link rel="canonical" href="https://sysreaperlabs.com/" />
-
-    <style>
-        :root {
-            --terminal-green: #09ff00;
-            --dark-bg: #080808;
-            --sys-purple: #a18aec;
-            --text-white: #e0e0e0;
-            --sys-red: #e9291f;
-        }
-
-        body, html {
-            margin: 0; padding: 0; width: 100%; height: 100%;
-            background-color: var(--dark-bg);
-            font-family: 'Courier New', Courier, monospace;
-            color: var(--terminal-green);
-        }
-
-        .container {
-            display: flex; flex-direction: column;
-            justify-content: flex-start; align-items: center;
-            min-height: 100vh; padding: 40px 20px;
-            box-sizing: border-box;
-        }
-
-        /* Global Navigation Bar */
-        .nav-bar {
-            width: 100%;
-            max-width: 900px;
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            margin-bottom: 30px;
-            padding: 10px 0;
-            border-bottom: 1px solid #222;
-        }
-
-        .nav-link {
-            color: var(--terminal-green);
-            text-decoration: none;
-            font-size: 13px;
-            letter-spacing: 2px;
-            transition: 0.3s;
-        }
-
-        .nav-link:hover, .nav-link.active {
-            color: var(--sys-purple);
-            text-shadow: 0 0 8px var(--sys-purple);
-        }
-
-        .logo-container {
-            margin-bottom: 40px;
-            text-align: center;
-            animation: pulse 4s infinite ease-in-out;
-        }
-
-        @keyframes pulse {
-            0% { filter: drop-shadow(0 0 5px var(--sys-purple)); transform: scale(1); }
-            50% { filter: drop-shadow(0 0 25px var(--sys-purple)); transform: scale(1.02); }
-            100% { filter: drop-shadow(0 0 5px var(--sys-purple)); transform: scale(1); }
-        }
-
-        .logo {
-            width: 320px; max-width: 85%; height: auto;
-        }
-
-        .terminal-window {
-            background: rgba(0, 0, 0, 0.95);
-            border: 1px solid #333; border-radius: 8px;
-            width: 100%; max-width: 900px; padding: 30px;
-            box-shadow: 0 0 20px rgba(0, 255, 65, 0.1);
-            position: relative; margin-bottom: 30px;
-        }
-
-        .terminal-header {
-            position: absolute; top: 0; left: 0; right: 0;
-            height: 30px; background: #1a1a1a;
-            border-bottom: 1px solid #333; display: flex;
-            align-items: center; padding-left: 15px;
-            border-radius: 8px 8px 0 0;
-        }
-
-        .dot { height: 10px; width: 10px; border-radius: 50%; display: inline-block; margin-right: 8px; }
-        .red-dot { background: #ff5f56; } .yellow-dot { background: #ffbd2e; } .green-dot { background: #27c93f; }
-
-        .line { margin-bottom: 18px; line-height: 1.6; }
-        .cmd { color: var(--terminal-green); font-weight: bold; }
-        .output { color: var(--text-white); opacity: 0.95; margin-left: 20px; font-size: 15px; }
-        .highlight { color: var(--sys-purple); font-weight: bold; }
-        .status-alert { color: var(--sys-red); font-weight: bold; }
-        .cmd-user { color: #ffffff; font-weight: bold; }
-        
-        .cursor {
-            display: inline-block; width: 10px; height: 18px;
-            background: var(--terminal-green); animation: blink 1s infinite;
-            vertical-align: middle;
-        }
-
-        @keyframes blink { 50% { opacity: 0; } }
-
-        .video-wrapper {
-            width: 100%; max-width: 900px;
-            border: 1px solid #333; border-radius: 8px;
-            overflow: hidden; background: #000;
-            margin-bottom: 10px; position: relative;
-            aspect-ratio: 16 / 9;
-        }
-
-        #promo-video {
-            width: 100%; height: 100%; object-fit: cover;
-            display: block;
-        }
-
-        .video-overlay {
-            position: absolute; top: 10px; left: 10px;
-            font-size: 12px; color: var(--sys-red);
-            text-shadow: 1px 1px 2px #000;
-        }
-
-        .unmute-container {
-            width: 100%; max-width: 900px;
-            text-align: right; margin-bottom: 30px;
-        }
-
-        .audio-btn {
-            background: transparent;
-            border: 1px solid var(--sys-purple);
-            color: var(--sys-purple);
-            padding: 8px 15px;
-            font-family: 'Courier New', monospace;
-            font-size: 12px;
-            cursor: pointer;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: all 0.3s;
-        }
-
-        .audio-btn:hover {
-            background: var(--sys-purple);
-            color: white;
-            box-shadow: 0 0 10px var(--sys-purple);
-        }
-
-        .contact-btn {
-            display: inline-block; padding: 15px 40px;
-            border: 2px solid var(--terminal-green); color: var(--terminal-green);
-            text-decoration: none; font-weight: bold; transition: all 0.3s ease;
-            text-transform: uppercase; letter-spacing: 3px; background: transparent;
-            margin-bottom: 60px;
-        }
-
-        .contact-btn:hover {
-            background: var(--terminal-green); color: #000;
-            box-shadow: 0 0 30px var(--terminal-green);
-        }
-    </style>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>SysReaper Labs | Cybersecurity Advisory and Secure Websites</title>
+<meta name="description" content="Veteran-owned cybersecurity advisory and secure small business websites. Get help with cyber insurance, client security questionnaires, CMMC preparation and more.">
+<link rel="canonical" href="https://sysreaperlabs.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SysReaper Labs">
+<meta property="og:title" content="SysReaper Labs | Cybersecurity Advisory and Secure Websites">
+<meta property="og:description" content="Veteran-owned cybersecurity advisory and secure small business websites. Get help with cyber insurance, client security questionnaires, CMMC preparation and more.">
+<meta property="og:url" content="https://sysreaperlabs.com/">
+<meta property="og:image" content="https://sysreaperlabs.com/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15101d">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"SysReaper Labs","url":"https://sysreaperlabs.com/","logo":"https://sysreaperlabs.com/assets/icon-512.png","image":"https://sysreaperlabs.com/assets/og.jpg","email":"info@sysreaperlabs.com","description":"Veteran-owned cybersecurity advisory: fractional vCISO, cyber insurance readiness, attack surface reviews, security questionnaire support and secure small business websites."}
+</script>
 </head>
 <body>
-
-    <div class="container">
-        <nav class="nav-bar">
-            <a href="index.html" class="nav-link active">[ 01 : HOME ]</a>
-            <a href="services.html" class="nav-link">[ 02 : SERVICES ]</a>
-            <a href="about.html" class="nav-link">[ 03 : INTEL ]</a>
-            <a href="contact.html" class="nav-link">[ 04 : CONNECT ]</a>
-        </nav>
-
-        <div class="logo-container" id="main-logo">
-            <img src="companylogo.png" alt="SysReaper Labs" class="logo">
-        </div>
-
-        <div class="terminal-window">
-            <div class="terminal-header">
-                <span class="dot red-dot"></span><span class="dot yellow-dot"></span><span class="dot green-dot"></span>
-                <span style="margin-left: 12px; font-size: 12px; color: #888;">sysreaperlabs@parrot: ~</span>
-            </div>
-            <br>
-            
-            <div class="line">
-                <span class="cmd-user">sysreaperlabs@parrot:</span><span class="cmd">~$ about the company --whoami</span>
-                <div class="output">
-                    [+] <span class="highlight">VETERAN OWNED & OPERATED.</span> <br>
-                    [+] Formed by U.S. Army Aviation and Signal Corps expertise with 15+ years of hand-on IT & cybersecurity leadership. <br>
-                    [+] Specialized in cutting through the technical noise to deliver clear, boardroom-ready security roadmaps for growing companies.<br> 
-                    [+] Built for businesses that need high-level security steering, active threat visibility, and technical validation without the cost of a full-time executive hire.<br>
-                    [+] Focused on protecting operations, maximizing insurability, and isolating corporate liability through strategic advisory.<br>
-                    [+] <span class="status-alert">ACTIVE SECRET CLEARANCE.</span> 
-                </div>
-            </div>
-
-            <div class="line">
-                <span class="cmd-user">sysreaperlabs@parrot:</span><span class="cmd">~$ list of services --offerings</span>
-                <div class="output">
-                    [+] <span class="highlight">Fractional vCISO (Virtual CISO):</span> Direct, on-demand executive security leadership to steer your internal IT teams and satisfy executive boards. <br>
-                    [+] <span class="highlight">Cyber Insurance Readiness:</span> Deep gap-analysis and structural guidance to clear complex underwriter requirements, unlock coverage, and protect margins. <br>
-                    [+] <span class="highlight">Vulnerability & Attack Surface Mapping:</span> Point-in-time perimeter scans and prioritized action checklists to catch vulnerabilities before bad actors exploit them. <br>
-                    [+] <span class="highlight">Security Questionnaire Advisory:</span> Rapid decryption and accurate fulfillment of complex vendor/client security assessments to unblock and close B2B deals faster. <br>
-                    [+] <span class="highlight">Third-Party Risk Management:</span> Evaluating and vetting your critical vendors to safeguard your supply chain from external technical risk. <br>
-                    [+] <span class="highlight">Framework Translation:</span> Practical, low-overhead advisory alignment with NIST, CIS, and CMMC guidelines without operational panic.
-                </div>
-            </div>
-
-            <div class="line">
-                <span class="cmd-user">sysreaperlabs@parrot:</span><span class="cmd">~$ run risk_mitigation_blueprint.sh</span>
-                <div class="output" style="color: var(--sys-purple);">
-                    [+] <span class="status-alert">STATUS:</span> Eliminating downstream technical liability and identifying corporate compliance exposures. <br>
-                    [+] <span class="status-alert">ASSESSMENT:</span> Translating complicated system threats into clear, prioritized business execution steps. <br>
-                    [+] <span class="status-alert">ADVISORY:</span> Providing authoritative oversight that optimizes existing assets while keeping ultimate risk acceptance off your engineering team. <br>
-                    [+] <span class="status-alert">RESULT:</span> An active, defensible security posture that keeps underwriters happy, satisfies clients, and empowers internal growth.
-                </div>
-            </div>
-            
-            <div class="line">
-                <span class="cmd-user">sysreaperlabs@parrot:<span class="cmd">~~$ </span> </span> <span class="cursor"></span>
-            </div>
-        </div>
-
-        <div class="video-wrapper">
-            <div class="video-overlay">● LIVE_FEED: SYSTEM_INTEL</div>
-            <video muted loop playsinline id="promo-video">
-                <source src="SysReaperLabsVideo.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-        </div>
-
-        <div class="unmute-container">
-            <button class="audio-btn" id="audio-trigger">▶ UNMUTE INTEL BRIEFING</button>
-        </div>
-        
-        <a href="mailto:info@sysreaperlabs.com" class="contact-btn">Initialize Connection</a>
-    </div>
-
-    <script>
-        const v = document.getElementById('promo-video');
-        const audioBtn = document.getElementById('audio-trigger');
-        
-        window.addEventListener('load', () => {
-            v.play().catch(() => {
-                console.log("Autoplay prevented. Waiting for interaction.");
-            });
-        });
-
-        audioBtn.addEventListener('click', () => {
-            if (v.muted) {
-                v.muted = false;
-                v.currentTime = 0; 
-                v.play();
-                audioBtn.innerHTML = "■ MUTE INTEL BRIEFING";
-                audioBtn.style.borderColor = "var(--sys-red)";
-                audioBtn.style.color = "var(--sys-red)";
-            } else {
-                v.muted = true;
-                audioBtn.innerHTML = "▶ UNMUTE INTEL BRIEFING";
-                audioBtn.style.borderColor = "var(--sys-purple)";
-                audioBtn.style.color = "var(--sys-purple)";
-            }
-        });
-
-        v.onended = function() {
-            v.style.opacity = '0';
-            setTimeout(() => {
-                v.style.opacity = '1';
-                v.play();
-            }, 2000);
-        };
-
-        document.addEventListener('touchstart', () => { v.play(); }, {once: true});
-    </script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><img src="/assets/mark.png" alt="" width="44" height="44"><span>Sys<b>Reaper</b> Labs</span></a>
+<nav aria-label="Main"><ul><li><a href="/services.html">Services</a></li><li><a href="/about.html">About</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/contact.html">Contact</a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap"><div class="term">
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>sysreaperlabs@parrot: ~</span></div>
+<div class="screen">
+<p class="prompt" aria-hidden="true"><span class="u">sysreaperlabs@parrot</span>:<span class="d">~</span>$ <b>whoami</b></p>
+<div class="out">
+<div>
+<h1>Security leadership for companies without a CISO</h1>
+<p class="lede">An insurer, a client or a regulator is asking how you protect your business. SysReaper Labs helps you find the honest answer, fix what matters first and explain it with confidence.</p>
+<div class="actions"><a class="btn" href="/contact.html">Tell us what you need</a><a href="/services.html">See our services</a></div>
+</div>
+<img src="/assets/logo.webp" alt="SysReaper Labs logo: a scythe beside half of a purple skull" width="700" height="840">
+</div>
+</div>
+</div></div></section>
+<section><div class="wrap"><div class="term">
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>sysreaperlabs@parrot: ~/requests</span></div>
+<div class="screen">
+<p class="prompt" aria-hidden="true"><span class="u">sysreaperlabs@parrot</span>:<span class="d">~/requests</span>$ <b>cat common_requests.txt</b></p>
+<div class="out">
+<h2>Does one of these sound familiar?</h2>
+<p class="intro">Most companies start looking for security help because something specific landed on their desk.</p>
+<ul class="rows">
+<li><h3>Our cyber insurance application asks about controls we may not have.</h3><div><p>We compare your real setup with what the underwriter is asking, then show you which gaps to close before you sign.</p><p><a href="/services.html#insurance">Cyber insurance readiness</a></p></div></li>
+<li><h3>A big client sent a security questionnaire and the deal is waiting.</h3><div><p>We help you answer it accurately, gather the evidence and plan for the questions you can’t answer “yes” to yet.</p><p><a href="/services.html#questionnaires">Questionnaires and vendor risk</a></p></div></li>
+<li><h3>We have good IT people, but nobody owns security.</h3><div><p>A fractional vCISO sets priorities, works with your IT team and gives leadership a straight account of the risk.</p><p><a href="/services.html#vciso">Fractional vCISO</a></p></div></li>
+<li><h3>We don’t know what an attacker can see from outside.</h3><div><p>We map your internet-facing systems, look for weaknesses and give you a fix list in priority order.</p><p><a href="/services.html#attack-surface">Attack surface review</a></p></div></li>
+<li><h3>A contract mentions CMMC or NIST 800-171.</h3><div><p>We explain what applies to you, where you stand and what a sensible path to compliance looks like.</p><p><a href="/services.html#frameworks">Framework guidance</a></p></div></li>
+</ul>
+</div>
+</div>
+</div></div></section>
+<section><div class="wrap"><div class="term">
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>sysreaperlabs@parrot: ~/small_business</span></div>
+<div class="screen">
+<p class="prompt" aria-hidden="true"><span class="u">sysreaperlabs@parrot</span>:<span class="d">~/small_business</span>$ <b>cat start_here.txt</b></p>
+<div class="out">
+<h2>Running a small business?</h2>
+<p class="intro">You may not need a security program yet. You do need a website that represents you well, email that customers can trust and a plan for a bad day.</p>
+<ul class="rows">
+<li><h3>We need a website, or a better one.</h3><div><p>We design and build fast, polished sites for small businesses, with security handled from the start.</p><p><a href="/services.html#websites">Small business websites</a></p></div></li>
+<li><h3>Someone is sending email that looks like it’s from us.</h3><div><p>We check your website and email domain, correct the settings that make you easy to impersonate and explain what we changed.</p><p><a href="/services.html#checkup">Website and email checkup</a></p></div></li>
+<li><h3>We’ve been asked for a security policy and don’t have one.</h3><div><p>We write short, usable policies and an incident plan that fit the way your business really works.</p><p><a href="/services.html#policies">Policies and incident plans</a></p></div></li>
+</ul>
+</div>
+</div>
+</div></div></section>
+<section><div class="wrap"><div class="term">
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>sysreaperlabs@parrot: ~/process</span></div>
+<div class="screen">
+<p class="prompt" aria-hidden="true"><span class="u">sysreaperlabs@parrot</span>:<span class="d">~/process</span>$ <b>cat how_we_work.txt</b></p>
+<div class="out">
+<h2>How working with us goes</h2>
+<p class="intro">You should know what you’re getting before you commit to it.</p>
+<ol class="steps">
+<li><h3>We talk</h3><p>You tell us what prompted the call, what you’re running and any deadline you’re up against.</p></li>
+<li><h3>We agree on scope</h3><p>You get a written description of the work, what it covers and what it doesn’t.</p></li>
+<li><h3>You get something you can use</h3><p>For advisory work, that’s a plan in plain language with the next action for each risk. For a website, it’s a finished site you’ve reviewed and approved.</p></li>
+</ol>
+</div>
+</div>
+</div></div></section>
+<section><div class="wrap"><div class="term">
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>sysreaperlabs@parrot: ~/team</span></div>
+<div class="screen">
+<p class="prompt" aria-hidden="true"><span class="u">sysreaperlabs@parrot</span>:<span class="d">~/team</span>$ <b>cat background.txt</b></p>
+<div class="out split">
+<div>
+<h2>Built on Army and aerospace experience</h2>
+<p>Our founders come from Army Aviation, the Signal Corps and aerospace flight operations, where procedures get followed and paperwork gets audited. The team brings more than 15 years of hands-on IT and cybersecurity leadership.</p>
+<p>We bring the same discipline to businesses that need sound security decisions without hiring a full-time executive.</p>
+<p><a href="/about.html">Meet the team</a></p>
+</div>
+<img src="/assets/team.webp" alt="Wesley Hardy and Daniel Schaffer of SysReaper Labs" width="1080" height="810" loading="lazy">
+</div>
+</div>
+</div></div></section>
+<section class="close"><div class="wrap"><div class="term">
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>sysreaperlabs@parrot: ~/contact</span></div>
+<div class="screen">
+<p class="prompt" aria-hidden="true"><span class="u">sysreaperlabs@parrot</span>:<span class="d">~/contact</span>$ <b>./get_in_touch.sh</b></p>
+<div class="out">
+<h2>Have a deadline, a project or a worry?</h2>
+<p>Send a few sentences about it. You don’t need to know which service you need; working that out is our job.</p>
+<div class="actions"><a class="btn" href="/contact.html">Tell us what you need</a></div>
+</div>
+<p class="prompt end" aria-hidden="true"><span class="u">sysreaperlabs@parrot</span>:<span class="d">~/contact</span>$ <span class="cursor"></span></p>
+</div>
+</div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<p>SysReaper Labs. Veteran owned and operated.</p>
+<p><a href="mailto:info@sysreaperlabs.com">info@sysreaperlabs.com</a></p>
+</div></footer>
 </body>
 </html>
